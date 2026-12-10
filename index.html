@@ -1209,7 +1209,13 @@ function renderNotesLibrary(){
 }
 function renderTopicChoices(subject,rows,subdivision=''){
  const box=$('notesLibraryContent'),grouped=sortNoteLabels([...new Set(rows.map(n=>n.topic||n.title||'General').filter(Boolean))],rows,'topic'),label=subdivision||subject;
- box.innerHTML=`<div class="notes-section"><div class="row"><div><button class="soft" type="button" onclick="${subdivision?`filterNotesSubdivision('${esc(subdivision)}')`:`renderNotesLibrary()`}">← Back</button><h2 style="margin:12px 0 4px">${esc(label)}</h2><p class="muted small">Choose a topic to view its notes.</p></div></div>${grouped.length?`<div class="notes-subdivision-grid">${grouped.map(t=>{const count=rows.filter(n=>(n.topic||n.title||'General')===t).length;return `<button class="notes-category-card" type="button" onclick="filterNotesTopic('${esc(subject)}','${esc(t)}','${esc(subdivision)}')"><span class="notes-category-icon">📘</span><span class="notes-category-copy"><b>${esc(t)}</b><small>${count} note${count===1?'':'s'}</small></span><span class="notes-category-arrow">→</span></button>`}).join('')}</div>`:'<div class="notes-empty">No topics have been published here yet.</div>'}</div>`;
+ box.innerHTML=`<div class="notes-section"><div class="row"><div><button class="soft" type="button" id="notesTopicBackBtn">← Back</button><h2 style="margin:12px 0 4px">${esc(label)}</h2><p class="muted small">Choose a topic to view its notes.</p></div></div>${grouped.length?`<div class="notes-subdivision-grid">${grouped.map((t,index)=>{const count=rows.filter(n=>(n.topic||n.title||'General')===t).length;return `<button class="notes-category-card" type="button" data-notes-topic-index="${index}"><span class="notes-category-icon">📘</span><span class="notes-category-copy"><b>${esc(t)}</b><small>${count} note${count===1?'':'s'}</small></span><span class="notes-category-arrow">→</span></button>`}).join('')}</div>`:'<div class="notes-empty">No topics have been published here yet.</div>'}</div>`;
+ // Use event listeners rather than inline JavaScript: topic names can contain apostrophes,
+ // such as "Crohn's Disease", which otherwise break the generated onclick attribute.
+ $('notesTopicBackBtn').addEventListener('click',()=>subdivision?filterNotesSubdivision(subdivision):renderNotesLibrary());
+ box.querySelectorAll('[data-notes-topic-index]').forEach(button=>{
+  button.addEventListener('click',()=>filterNotesTopic(subject,grouped[Number(button.dataset.notesTopicIndex)],subdivision));
+ });
 }
 function filterNotesSubject(subject){
  const rows=notesCache.filter(n=>n.subject===subject),box=$('notesLibraryContent');
