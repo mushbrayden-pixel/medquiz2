@@ -224,6 +224,34 @@ details.admin-folder{display:block;border:1px solid var(--line);border-radius:16
 @media(max-width:900px){.notes-reader-layout{grid-template-columns:1fr!important}.notes-reader-toc{position:relative;top:auto;max-height:220px}.notes-reader-toc nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.notes-reader-toc nav{grid-template-columns:1fr}.notes-reader-layout .notes-reader{padding:20px 17px}.notes-reader-toolbar{top:0}.notes-reader-toolbar .row{gap:5px}}
 
+
+/* Balanced full-width Notes Reader: reclaim the unused sidebar column. */
+@media(min-width:901px){
+  #noteReaderPage{width:calc(100% + 267px);margin-left:-267px;}
+}
+.notes-reader-layout{display:flex!important;flex-direction:column;gap:14px;width:100%;max-width:none!important;margin:0 auto 14px;}
+.notes-reader-layout .notes-reader{width:100%;max-width:1240px!important;margin:0 auto 14px;padding:clamp(24px,4vw,58px);}
+.notes-reader-toc{position:relative;top:auto;width:100%;max-width:1240px;margin:0 auto;padding:0;max-height:none;overflow:visible;border:1px solid #dfe7f1;border-radius:14px;background:#fff;}
+.notes-reader-toc>summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;padding:13px 17px;margin:0;color:#344761;font-size:11px;letter-spacing:1.1px;}
+.notes-reader-toc>summary::-webkit-details-marker{display:none;}
+.notes-reader-toc>summary:after{content:'＋';margin-left:auto;font-size:18px;color:#087f8c;font-weight:600;}
+.notes-reader-toc[open]>summary:after{content:'−';}
+.notes-toc-hint{font-size:11px;letter-spacing:0;text-transform:none;font-weight:500;color:#8491a4;}
+.notes-reader-toc nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:0 14px 14px;}
+.notes-reader-toc a{min-width:0;}
+.notes-reader-body{max-width:1000px;margin:0 auto;}
+.notes-reader-body [id]{scroll-margin-top:110px;}
+@media(max-width:900px){
+  #noteReaderPage{width:100%;margin-left:0;}
+  .notes-reader-layout .notes-reader{padding:clamp(20px,4vw,36px);}
+  .notes-reader-toc nav{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:600px){
+  .notes-reader-layout{gap:10px;}
+  .notes-reader-layout .notes-reader{padding:20px 17px;}
+  .notes-reader-toc nav{grid-template-columns:1fr;}
+  .notes-reader-toolbar{top:0;}
+}
 </style></head><body><header><div class="brand">Med<span>Quiz</span></div><div class="row"><span id="userLabel" class="small"></span><button id="authBtn" class="soft">Sign in</button><button id="adminBtn" class="soft hidden">Admin</button></div></header><main><div class="app-shell">
 <button type="button" id="mobileMenuToggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="mainSidebar"><span aria-hidden="true">☰</span><span>Menu</span></button><aside id="mainSidebar" class="app-sidebar" aria-label="Main navigation"><div class="sidebar-brand">MedQuiz workspace</div><nav class="sidebar-nav">
 <button type="button" class="active" data-sidebar="home"><span class="sidebar-icon">⌂</span><span class="sidebar-label">Home</span></button>
@@ -328,7 +356,7 @@ details.admin-folder{display:block;border:1px solid var(--line);border-radius:16
 <section id="noteReaderPage" class="hidden">
  <div class="notes-reading-progress" aria-label="Reading progress"><div id="notesReadingProgressFill"></div></div>
  <div class="row notes-reader-toolbar"><button class="soft" type="button" onclick="backToNotesLibrary()">← Back to Notes</button><div class="row"><span id="notesReadingPercent" class="muted small">0% read</span><button class="soft" type="button" onclick="changeNoteTextSize(-1)" aria-label="Decrease text size">A−</button><button class="soft" type="button" onclick="changeNoteTextSize(1)" aria-label="Increase text size">A+</button></div></div>
- <div class="notes-reader-layout"><aside class="notes-reader-toc card"><div class="notes-toc-title">ON THIS PAGE</div><nav id="notesTableOfContents"><span class="muted small">Sections will appear here.</span></nav></aside><div id="noteReaderContent" class="notes-reader card"><p class="muted">Choose a note to begin reading.</p></div></div>
+ <div class="notes-reader-layout"><details class="notes-reader-toc card"><summary class="notes-toc-title">ON THIS PAGE <span class="notes-toc-hint">· Jump to a section</span></summary><nav id="notesTableOfContents"><span class="muted small">Sections will appear here.</span></nav></details><div id="noteReaderContent" class="notes-reader card"><p class="muted">Choose a note to begin reading.</p></div></div>
  <div class="row notes-reader-bottom"><button class="soft" id="previousNoteBtn" type="button" onclick="moveNote(-1)">← Previous note</button><button class="primary" id="nextNoteBtn" type="button" onclick="moveNote(1)">Next note →</button></div>
 </section>
 <section id="notesAdminPage" class="hidden">
