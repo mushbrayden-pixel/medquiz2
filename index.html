@@ -252,6 +252,34 @@ details.admin-folder{display:block;border:1px solid var(--line);border-radius:16
   .notes-reader-toolbar{top:0;}
 }
 
+/* Dashboard cards and panels follow the selected theme */
+html[data-theme="dark"] .dashboard-hub-card,
+html[data-theme="dark"] .hub-panel,
+html[data-theme="dark"] .destination-card,
+html[data-theme="dark"] .dashboard-preview-card,
+html[data-theme="dark"] .dashboard-preview-card:first-child,
+html[data-theme="dark"] .dashboard-preview-card:last-child{background:#172438!important;border-color:var(--line);color:var(--ink)}
+html[data-theme="dark"] .performance-hub>summary,
+html[data-theme="dark"] .attempts-hub>summary,
+html[data-theme="dark"] .quizzes-hub>summary,
+html[data-theme="dark"] .destination-performance,
+html[data-theme="dark"] .destination-attempts,
+html[data-theme="dark"] .destination-quizzes{background:linear-gradient(135deg,#1c2d45,#172438 75%)!important}
+html[data-theme="dark"] .hub-icon,
+html[data-theme="dark"] .hub-open,
+html[data-theme="dark"] .destination-icon,
+html[data-theme="dark"] .destination-tag{background:#263a55;color:#dce7f8;box-shadow:none}
+html[data-theme="dark"] .hub-copy b,
+html[data-theme="dark"] .destination-card h2{color:#e5edff}
+html[data-theme="dark"] .hub-copy small,
+html[data-theme="dark"] .destination-card p,
+html[data-theme="dark"] .destination-points,
+html[data-theme="dark"] .destination-number{color:#b2c0d4}
+html[data-theme="dark"] .dashboard-preview-content,
+html[data-theme="dark"] .hub-panel-top{color:var(--ink)}
+html[data-theme="dark"] .dashboard-preview-card .muted,
+html[data-theme="dark"] .dashboard-hub-card .muted{color:var(--muted)}
+
 /* MedQuiz theme system */
 :root{color-scheme:light;}
 html[data-theme="dark"]{color-scheme:dark;--navy:#e5edff;--blue:#6d9cff;--blue-dark:#4f82ed;--pale:#17243a;--ink:#e5ecf7;--muted:#a4b2c8;--line:#2b3a50;--green:#52c99b;--surface:#172438;--shadow:0 10px 30px rgba(0,0,0,.22);}
