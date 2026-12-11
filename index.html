@@ -251,7 +251,38 @@ details.admin-folder{display:block;border:1px solid var(--line);border-radius:16
   .notes-reader-toc nav{grid-template-columns:1fr;}
   .notes-reader-toolbar{top:0;}
 }
-</style></head><body><header><div class="brand">Med<span>Quiz</span></div><div class="row"><span id="userLabel" class="small"></span><button id="authBtn" class="soft">Sign in</button><button id="adminBtn" class="soft hidden">Admin</button></div></header><main><div class="app-shell">
+
+/* MedQuiz theme system */
+:root{color-scheme:light;}
+html[data-theme="dark"]{color-scheme:dark;--navy:#e5edff;--blue:#6d9cff;--blue-dark:#4f82ed;--pale:#17243a;--ink:#e5ecf7;--muted:#a4b2c8;--line:#2b3a50;--green:#52c99b;--surface:#172438;--shadow:0 10px 30px rgba(0,0,0,.22);}
+html[data-theme="dark"] body{background:#0d1726;color:var(--ink)}
+html[data-theme="dark"] header{background:rgba(12,23,39,.97);border-bottom:1px solid #26364d}
+html[data-theme="dark"] .hero{background:linear-gradient(120deg,#1b2d49,#172438 62%,#142033);border-color:#2b4263}
+html[data-theme="dark"] .hero h1,html[data-theme="dark"] h1,html[data-theme="dark"] h2,html[data-theme="dark"] h3,html[data-theme="dark"] h4,html[data-theme="dark"] .stat,html[data-theme="dark"] .metric-value{color:#e5edff}
+html[data-theme="dark"] .card,html[data-theme="dark"] .app-sidebar,html[data-theme="dark"] .home-folder,html[data-theme="dark"] .student-performance-folder,html[data-theme="dark"] details.admin-folder,html[data-theme="dark"] .notes-reader,html[data-theme="dark"] .notes-reader-toc,html[data-theme="dark"] .notes-list-item,html[data-theme="dark"] .notes-subject-card{background:#172438;border-color:var(--line);color:var(--ink)}
+html[data-theme="dark"] .question,html[data-theme="dark"] .mcq-question,html[data-theme="dark"] .student-performance-folder,html[data-theme="dark"] .metric-card,html[data-theme="dark"] .dashboard-action,html[data-theme="dark"] .home-folder>summary,html[data-theme="dark"] details.admin-folder>summary{background:#1b2b42;border-color:var(--line);color:var(--ink)}
+html[data-theme="dark"] .field,html[data-theme="dark"] input,html[data-theme="dark"] textarea,html[data-theme="dark"] select{background:#101d30!important;color:#e5ecf7!important;border-color:#3a4c65!important}
+html[data-theme="dark"] label,html[data-theme="dark"] .sidebar-nav button,html[data-theme="dark"] .dashboard-action-copy b,html[data-theme="dark"] .folder-title{color:#dce7f8}
+html[data-theme="dark"] .sidebar-nav button:hover,html[data-theme="dark"] .sidebar-nav button.active,html[data-theme="dark"] .dashboard-action:hover{background:#243a59;color:#a9c5ff;border-color:#38547a}
+html[data-theme="dark"] .soft{background:#243a59;color:#c6d8ff;border-color:#38547a}
+html[data-theme="dark"] .pill,html[data-theme="dark"] .folder-icon,html[data-theme="dark"] .dashboard-action-icon{background:#263a55;color:#c8d8f2}
+html[data-theme="dark"] .option{background:#192a40;border-color:#354860;color:#e5ecf7}
+html[data-theme="dark"] .option:hover{background:#213650;border-color:#5477a8}
+html[data-theme="dark"] .palette-btn{background:#1b2b42;color:#e5ecf7;border-color:#3a4c65}
+html[data-theme="dark"] .palette-btn.answered{background:#173c35;color:#9be4c6;border-color:#286b57}
+html[data-theme="dark"] .notice{background:#3a301d;color:#f5dda0;border-color:#705b2c}
+html[data-theme="dark"] .review-summary{background:#382f1d;color:#f5dda0;border-color:#705b2c}
+html[data-theme="dark"] .adjusted-mark{background:#1c2d45;border-color:#354d6b}
+html[data-theme="dark"] .folder-content{border-color:#2b3a50}
+html[data-theme="dark"] .trend-track{background:#2b3a50}
+html[data-theme="dark"] .notes-reader-title,html[data-theme="dark"] .notes-reader-body{color:#e5ecf7}
+html[data-theme="dark"] .notes-reader-toc a{color:#a9c5ff}
+html[data-theme="dark"] .danger{background:#442629;color:#ffb4b4;border-color:#713b42}
+html[data-theme="dark"] .error{color:#ff9999}
+#themeToggle{min-width:42px;padding:9px 12px;font-size:17px;line-height:1;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.18);color:#fff}
+@media(prefers-reduced-motion:no-preference){body,.card,.app-sidebar,.question,.mcq-question,.home-folder,.field,button{transition:background-color .18s ease,color .18s ease,border-color .18s ease}}
+
+</style></head><body><header><div class="brand">Med<span>Quiz</span></div><div class="row"><span id="userLabel" class="small"></span><button id="authBtn" class="soft">Sign in</button><button id="adminBtn" class="soft hidden">Admin</button><button id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch theme">🌙</button></div></header><main><div class="app-shell">
 <button type="button" id="mobileMenuToggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="mainSidebar"><span aria-hidden="true">☰</span><span>Menu</span></button><aside id="mainSidebar" class="app-sidebar" aria-label="Main navigation"><div class="sidebar-brand">MedQuiz workspace</div><nav class="sidebar-nav">
 <button type="button" class="active" data-sidebar="home"><span class="sidebar-icon">⌂</span><span class="sidebar-label">Home</span></button>
 <button type="button" data-sidebar="pharmacology"><span class="sidebar-icon">💊</span><span class="sidebar-label">Pharmacology</span></button>
@@ -1367,4 +1398,7 @@ document.querySelectorAll('[data-sidebar]').forEach(btn=>btn.addEventListener('c
   if(target==='attempts'){showRecentAttempts();return}
   if(target==='admin'){if(isAdmin){$('adminBtn').click()}return}
 }));
+
+// Accessible theme toggle; preference is stored locally on this device.
+(()=>{const root=document.documentElement,button=document.getElementById('themeToggle');let saved='light';try{saved=localStorage.getItem('medquiz_theme')||'light'}catch(e){};function apply(theme){const dark=theme==='dark';root.dataset.theme=dark?'dark':'light';if(button){button.textContent=dark?'☀️':'🌙';button.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');button.title=dark?'Switch to light theme':'Switch to dark theme';}}apply(saved);if(button)button.addEventListener('click',()=>{const next=root.dataset.theme==='dark'?'light':'dark';apply(next);try{localStorage.setItem('medquiz_theme',next)}catch(e){}});})();
 </script></body></html>
