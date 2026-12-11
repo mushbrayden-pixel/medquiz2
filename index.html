@@ -225,12 +225,11 @@ details.admin-folder{display:block;border:1px solid var(--line);border-radius:16
 @media(max-width:600px){.notes-reader-toc nav{grid-template-columns:1fr}.notes-reader-layout .notes-reader{padding:20px 17px}.notes-reader-toolbar{top:0}.notes-reader-toolbar .row{gap:5px}}
 
 
-/* Balanced full-width Notes Reader: reclaim the unused sidebar column. */
-@media(min-width:901px){
-  #noteReaderPage{width:calc(100% + 267px);margin-left:-267px;}
-}
-.notes-reader-layout{display:flex!important;flex-direction:column;gap:14px;width:100%;max-width:none!important;margin:0 auto 14px;}
-.notes-reader-layout .notes-reader{width:100%;max-width:1240px!important;margin:0 auto 14px;padding:clamp(24px,4vw,58px);}
+/* Notes Reader stays inside the main content column and never overlaps the app sidebar. */
+#noteReaderPage{position:relative;left:auto;right:auto;width:100%;max-width:100%;min-width:0;margin-left:0;margin-right:0;box-sizing:border-box;}
+.app-shell>main,#appShell>main,.app-shell>.app-main,.app-main{min-width:0;}
+.notes-reader-layout{display:flex!important;flex-direction:column;gap:14px;width:100%;max-width:100%!important;min-width:0;margin:0 0 14px;}
+.notes-reader-layout .notes-reader{width:100%;max-width:1240px!important;min-width:0;box-sizing:border-box;margin:0 auto 14px;padding:clamp(24px,4vw,58px);}
 .notes-reader-toc{position:relative;top:auto;width:100%;max-width:1240px;margin:0 auto;padding:0;max-height:none;overflow:visible;border:1px solid #dfe7f1;border-radius:14px;background:#fff;}
 .notes-reader-toc>summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;padding:13px 17px;margin:0;color:#344761;font-size:11px;letter-spacing:1.1px;}
 .notes-reader-toc>summary::-webkit-details-marker{display:none;}
