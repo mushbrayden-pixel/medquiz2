@@ -310,6 +310,51 @@ html[data-theme="dark"] .error{color:#ff9999}
 #themeToggle{min-width:42px;padding:9px 12px;font-size:17px;line-height:1;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.18);color:#fff}
 @media(prefers-reduced-motion:no-preference){body,.card,.app-sidebar,.question,.mcq-question,.home-folder,.field,button{transition:background-color .18s ease,color .18s ease,border-color .18s ease}}
 
+
+/* Dark theme completion: Notes subject/topic navigation and note content blocks */
+html[data-theme="dark"] .notes-subject-card.pharm,
+html[data-theme="dark"] .notes-subject-card.micro,
+html[data-theme="dark"] .notes-subject-card.path,
+html[data-theme="dark"] .notes-category-card,
+html[data-theme="dark"] .notes-category-card:hover,
+html[data-theme="dark"] .notes-list-item,
+html[data-theme="dark"] .notes-empty,
+html[data-theme="dark"] .notes-admin-preview-box,
+html[data-theme="dark"] .notes-reader-toolbar,
+html[data-theme="dark"] .notes-reader-toc {background:#172438!important;border-color:#2b3a50!important;color:#e5ecf7!important}
+html[data-theme="dark"] .notes-category-icon,
+html[data-theme="dark"] .notes-list-item .notes-category-icon {background:#263a55!important;color:#dce7f8!important}
+html[data-theme="dark"] .notes-category-copy b,
+html[data-theme="dark"] .notes-admin-row-copy b,
+html[data-theme="dark"] .notes-reader-title,
+html[data-theme="dark"] .notes-reader-body h1,
+html[data-theme="dark"] .notes-reader-body h2,
+html[data-theme="dark"] .notes-reader-body h3,
+html[data-theme="dark"] .notes-reader-body h4 {color:#e5edff!important}
+html[data-theme="dark"] .notes-category-copy small,
+html[data-theme="dark"] .notes-category-arrow,
+html[data-theme="dark"] .notes-toc-title,
+html[data-theme="dark"] .notes-toc-hint,
+html[data-theme="dark"] .notes-reader-meta {color:#a4b2c8!important}
+html[data-theme="dark"] .notes-reader-body {color:#d6e0ef!important}
+html[data-theme="dark"] .notes-reader-body th {background:#263a55!important;color:#e5edff!important}
+html[data-theme="dark"] .notes-reader-body td {background:#172438!important;color:#d6e0ef!important;border-color:#354860!important}
+html[data-theme="dark"] .notes-reader-body blockquote,
+html[data-theme="dark"] .notes-callout.exam,
+html[data-theme="dark"] .notes-reader-body .hl-yellow {background:#3a301d!important;border-color:#705b2c!important;color:#f5dda0!important}
+html[data-theme="dark"] .notes-callout.clinical,
+html[data-theme="dark"] .notes-reader-body .hl-green {background:#173c35!important;border-color:#286b57!important;color:#a9e6cb!important}
+html[data-theme="dark"] .notes-callout.danger,
+html[data-theme="dark"] .notes-reader-body .hl-red {background:#442629!important;border-color:#713b42!important;color:#ffb4b4!important}
+html[data-theme="dark"] .notes-callout.concept,
+html[data-theme="dark"] .notes-reader-body .hl-blue,
+html[data-theme="dark"] .notes-reader-body .hl-purple {background:#1c2d45!important;border-color:#38547a!important;color:#c6d8ff!important}
+html[data-theme="dark"] .notes-reader-body code {background:#263a55!important;color:#e5edff!important}
+html[data-theme="dark"] .notes-reader-body h2 {border-color:#354860!important}
+html[data-theme="dark"] .notes-reader-toc a {color:#b9c9e0!important}
+html[data-theme="dark"] .notes-reader-toc a:hover,
+html[data-theme="dark"] .notes-reader-toc a.active {background:#263a55!important;color:#7fd4d2!important}
+
 </style></head><body><header><div class="brand">Med<span>Quiz</span></div><div class="row"><span id="userLabel" class="small"></span><button id="authBtn" class="soft">Sign in</button><button id="adminBtn" class="soft hidden">Admin</button><button id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch theme">🌙</button></div></header><main><div class="app-shell">
 <button type="button" id="mobileMenuToggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="mainSidebar"><span aria-hidden="true">☰</span><span>Menu</span></button><aside id="mainSidebar" class="app-sidebar" aria-label="Main navigation"><div class="sidebar-brand">MedQuiz workspace</div><nav class="sidebar-nav">
 <button type="button" class="active" data-sidebar="home"><span class="sidebar-icon">⌂</span><span class="sidebar-label">Home</span></button>
