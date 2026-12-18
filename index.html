@@ -401,6 +401,27 @@ html[data-theme="dark"] .flash-empty{background:#172438;border-color:var(--line)
 html[data-theme="dark"] #studentBankPreview{background:#15243a;border-color:#2b4263}html[data-theme="dark"] #bankPerformanceContent .bank-performance-grid .metric-card{background:#1b2b42}
 @media(max-width:700px){.bank-performance-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+
+/* Streamlined Question Bank: fewer decisions, faster start */
+#questionBankStudent>.card:first-of-type{padding:clamp(18px,3vw,30px);border-radius:24px;background:linear-gradient(145deg,var(--card),color-mix(in srgb,var(--blue) 5%,var(--card)));}
+#questionBankStudent>.card:first-of-type>.bank-step-heading{display:none}
+#questionBankStudent .bank-subject-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 22px}
+#questionBankStudent .bank-subject-choice{min-height:112px;border:1px solid var(--line);border-radius:18px;padding:18px;text-align:left;background:var(--surface,transparent);transition:transform .18s,border-color .18s,box-shadow .18s}
+#questionBankStudent .bank-subject-choice:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(20,40,80,.09)}
+#questionBankStudent .bank-subject-choice.active{border:2px solid var(--blue);background:color-mix(in srgb,var(--blue) 9%,var(--card));box-shadow:0 8px 24px rgba(40,90,180,.12)}
+#questionBankStudent .bank-subject-choice>span{display:block;font-size:25px;margin-bottom:9px}
+#questionBankStudent .bank-subject-choice b{display:block;font-size:15px}
+#questionBankStudent .bank-subject-choice small{display:block;margin-top:5px;color:var(--muted)}
+#questionBankStudent .bank-step-heading:has(+.grid){display:none}
+#questionBankStudent .grid:has(#studentBankSubunit){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#questionBankStudent .grid:has(#studentBankSubunit)>div:has(#studentBankSubunit),#questionBankStudent .subtopic-picker,#questionBankStudent .bank-preview{display:none!important}
+#questionBankStudent .grid:has(#studentBankSubunit) label{font-size:12px;font-weight:700;letter-spacing:.02em}
+#questionBankStudent .grid:has(#studentBankSubunit) .field{min-height:48px;border-radius:13px}
+#questionBankStudent #generateBankPractice{min-height:50px;padding:0 28px;border-radius:14px;font-weight:750;box-shadow:0 8px 20px rgba(35,90,190,.18)}
+#questionBankStudent #resetStudentBankFilters{display:none}
+@media(max-width:760px){#questionBankStudent .grid:has(#studentBankSubunit){grid-template-columns:repeat(2,minmax(0,1fr))}#questionBankStudent .bank-subject-choice{padding:13px;min-height:104px}}
+@media(max-width:440px){#questionBankStudent .bank-subject-choices{gap:7px}#questionBankStudent .bank-subject-choice{padding:10px}#questionBankStudent .bank-subject-choice b{font-size:13px}}
+
 </style></head><body><header><div class="brand">Med<span>Quiz</span></div><div class="row"><span id="userLabel" class="small"></span><button id="authBtn" class="soft">Sign in</button><button id="adminBtn" class="soft hidden">Admin</button><button id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch theme">🌙</button></div></header><main><div class="app-shell">
 <button type="button" id="mobileMenuToggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="mainSidebar"><span aria-hidden="true">☰</span><span>Menu</span></button><aside id="mainSidebar" class="app-sidebar" aria-label="Main navigation"><div class="sidebar-brand">MedQuiz workspace</div><nav class="sidebar-nav">
 <button type="button" class="active" data-sidebar="home"><span class="sidebar-icon">⌂</span><span class="sidebar-label">Home</span></button>
@@ -453,7 +474,7 @@ html[data-theme="dark"] #studentBankPreview{background:#15243a;border-color:#2b4
 </div>
 </section>
 <section id="questionBankStudent" class="hidden">
- <div class="row"><div><span class="pill">PERSONAL PRACTICE</span><h1 style="margin:8px 0 2px">Question Bank</h1><p class="muted">Choose a subject first, then build a focused practice session from active questions.</p></div><button class="soft" type="button" onclick="goHome()">← Home</button></div>
+ <div class="row"><div><span class="pill">PERSONAL PRACTICE</span><h1 style="margin:8px 0 2px">Question Bank</h1><p class="muted">Pick a subject and topic. We’ll automatically include all matching subtopics—then start practising.</p></div><button class="soft" type="button" onclick="goHome()">← Home</button></div>
  <div class="card" style="margin-top:14px">
   <div class="bank-step-heading"><span class="pill">STEP 1</span><h2>Choose your subject</h2></div>
   <div class="bank-subject-choices" role="group" aria-label="Choose a Question Bank subject">
@@ -994,7 +1015,10 @@ function updateStudentBankSubunitOptions(){
 function updateStudentBankFilters(){
  const subject=$('studentBankSubject').value,format=$('studentBankFormat').value,subunit=$('studentBankSubunit').value;
  const rows=studentBankMeta.filter(q=>q.subject===subject&&q.question_format===format&&(subunit==='all'||studentBankQuestionSubunit(q)===subunit));
- fillStudentBankSelect('studentBankTopic',rows.map(q=>q.topic),'Choose a major topic','');
+ fillStudentBankSelect('studentBankTopic',rows.map(q=>q.topic),'All topics','');
+ renderStudentBankSubtopics();
+ // Default to every available subtopic so students do not have to tick boxes.
+ studentBankSelected=new Set(studentBankGroups().filter(g=>g.count>0).map(g=>g.key));
  renderStudentBankSubtopics();
 }
 async function loadStudentBankFilters(){
@@ -1040,7 +1064,8 @@ async function generateBankPractice(){
  const subject=$('studentBankSubject').value,format=$('studentBankFormat').value,topic=$('studentBankTopic').value,subunit=$('studentBankSubunit').value,count=Number($('studentBankCount').value);
  const note=$('studentBankMessage');const noteError=message=>{note.className='error';note.textContent=message;};
  let durationMinutes;try{durationMinutes=getStudentBankDuration();}catch(e){noteError(e.message);return;}
- const selectedGroups=studentBankSelectedGroups();
+ let selectedGroups=studentBankSelectedGroups();
+ if(!selectedGroups.length){studentBankSelected=new Set(studentBankGroups().filter(g=>g.count>0).map(g=>g.key));selectedGroups=studentBankSelectedGroups();}
  if(subject==='Pharmacology'&&format!=='MCQ'){noteError('Pharmacology practice is MCQ-only.');return;}
  if(!topic){noteError('Choose a major topic first.');return;}
  if(!selectedGroups.length){noteError('Select at least one subtopic with active questions.');return;}
@@ -1394,7 +1419,7 @@ $('bankSubject').addEventListener('change',()=>{syncBankFormat();refreshBankTopi
 $('studentBankSubject').addEventListener('change',()=>selectStudentBankSubject($('studentBankSubject').value));
 $('studentBankSubunit').addEventListener('change',()=>{$('studentBankTopic').value='';studentBankSelected.clear();updateStudentBankFilters();});
 $('studentBankFormat').addEventListener('change',()=>{$('studentBankSubunit').value='all';$('studentBankTopic').value='';studentBankSelected.clear();updateStudentBankSubunitOptions();updateStudentBankFilters();});
-$('studentBankTopic').addEventListener('change',()=>{studentBankSelected.clear();updateStudentBankSubtopics();});
+$('studentBankTopic').addEventListener('change',()=>{studentBankSelected=new Set(studentBankGroups().filter(g=>g.count>0).map(g=>g.key));renderStudentBankSubtopics();});
 ['studentBankCount','studentBankTime','studentBankCustomTime'].forEach(id=>$(id).addEventListener('change',updateStudentBankSelectionSummary));
 $('studentBankSelectAll').addEventListener('click',()=>{studentBankSelected=new Set(studentBankGroups().map(g=>g.key));renderStudentBankSubtopics();});
 $('studentBankClearSelection').addEventListener('click',()=>{studentBankSelected.clear();renderStudentBankSubtopics();});
@@ -1631,3 +1656,9 @@ document.querySelectorAll('[data-sidebar]').forEach(btn=>btn.addEventListener('c
 // Accessible theme toggle; preference is stored locally on this device.
 (()=>{const root=document.documentElement,button=document.getElementById('themeToggle');let saved='light';try{saved=localStorage.getItem('medquiz_theme')||'light'}catch(e){};function apply(theme){const dark=theme==='dark';root.dataset.theme=dark?'dark':'light';if(button){button.textContent=dark?'☀️':'🌙';button.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');button.title=dark?'Switch to light theme':'Switch to dark theme';}}apply(saved);if(button)button.addEventListener('click',()=>{const next=root.dataset.theme==='dark'?'light':'dark';apply(next);try{localStorage.setItem('medquiz_theme',next)}catch(e){}});})();
 </script></body></html>
+
+
+
+
+
+  
