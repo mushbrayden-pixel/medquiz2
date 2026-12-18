@@ -446,8 +446,33 @@ html[data-theme="dark"] #questionBankStudent .subtopic-picker{background:#15243a
 @media(max-width:760px){.bank-subunit-cards{grid-template-columns:repeat(2,minmax(0,1fr))}#questionBankStudent .grid:has(#studentBankSubunit){grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:460px){.bank-subunit-cards{grid-template-columns:1fr 1fr;gap:7px}.bank-subunit-chip{padding:9px;min-height:58px}.bank-subunit-chip b{font-size:11px}#questionBankStudent .subtopic-checklist{grid-template-columns:1fr}}
 
+
+/* Workspace sidebar: match the fixed header palette and support compact mode. */
+.app-shell{grid-template-columns:250px minmax(0,1fr);transition:grid-template-columns .2s ease}
+.app-sidebar{background:#10233f!important;border:1px solid #263d5d!important;color:#fff;min-height:calc(100vh - 112px);padding:15px 12px}
+.sidebar-topline{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 4px 12px}
+.sidebar-brand{color:#a9bddb!important;padding:8px 6px!important}
+.sidebar-collapse-toggle{width:30px;height:30px;min-width:30px;padding:0;border:1px solid rgba(255,255,255,.18);border-radius:9px;background:rgba(255,255,255,.09);color:#fff;font-size:22px;line-height:1}
+.sidebar-nav button{color:#d7e3f5!important;border-color:transparent!important}
+.sidebar-nav button:hover,.sidebar-nav button.active{background:#203b60!important;color:#fff!important;border-color:#355782!important}
+.sidebar-icon{filter:saturate(1.15)}.sidebar-divider{background:rgba(255,255,255,.16)!important}
+.sidebar-note{color:#a9bddb!important}
+.sidebar-updates{padding:5px 5px 10px}.sidebar-updates-title{font-size:9px;font-weight:900;letter-spacing:1.35px;color:#8fa9ce;padding:5px 8px 9px}
+.sidebar-update-item{display:flex;align-items:flex-start;gap:9px;padding:8px;border-radius:10px;color:#e5edfa}
+.sidebar-update-item i{width:7px;height:7px;border-radius:50%;background:#54d6a4;margin-top:5px;flex:0 0 7px;box-shadow:0 0 0 3px rgba(84,214,164,.12)}
+.sidebar-update-item b{display:block;font-size:11px}.sidebar-update-item small{display:block;color:#9fb3d1;font-size:10px;line-height:1.35;margin-top:2px}
+.app-shell.sidebar-collapsed{grid-template-columns:76px minmax(0,1fr)}
+.app-shell.sidebar-collapsed .app-sidebar{padding:14px 8px}
+.app-shell.sidebar-collapsed .sidebar-topline{justify-content:center;padding:0 0 12px}
+.app-shell.sidebar-collapsed .sidebar-brand,.app-shell.sidebar-collapsed .sidebar-label,.app-shell.sidebar-collapsed .sidebar-divider,.app-shell.sidebar-collapsed .sidebar-updates,.app-shell.sidebar-collapsed .sidebar-note{display:none!important}
+.app-shell.sidebar-collapsed .sidebar-collapse-toggle{transform:rotate(180deg)}
+.app-shell.sidebar-collapsed .sidebar-nav button{justify-content:center;padding:10px 5px!important}
+.app-shell.sidebar-collapsed .sidebar-icon{width:28px;flex-basis:28px}
+html[data-theme="dark"] .app-sidebar{background:#10233f!important;border-color:#263d5d!important}
+@media(max-width:900px){.app-shell,.app-shell.sidebar-collapsed{grid-template-columns:1fr}.app-sidebar{min-height:0}.sidebar-collapse-toggle{display:none}.sidebar-updates{display:none}}
+
 </style></head><body><header><div class="brand">Med<span>Quiz</span></div><div class="row"><span id="userLabel" class="small"></span><button id="authBtn" class="soft">Sign in</button><button id="adminBtn" class="soft hidden">Admin</button><button id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch theme">🌙</button></div></header><main><div class="app-shell">
-<button type="button" id="mobileMenuToggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="mainSidebar"><span aria-hidden="true">☰</span><span>Menu</span></button><aside id="mainSidebar" class="app-sidebar" aria-label="Main navigation"><div class="sidebar-brand">MedQuiz workspace</div><nav class="sidebar-nav">
+<button type="button" id="mobileMenuToggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="mainSidebar"><span aria-hidden="true">☰</span><span>Menu</span></button><aside id="mainSidebar" class="app-sidebar" aria-label="Main navigation"><div class="sidebar-topline"><div class="sidebar-brand">MedQuiz workspace</div><button type="button" id="sidebarCollapseToggle" class="sidebar-collapse-toggle" aria-label="Collapse sidebar" title="Collapse sidebar">‹</button></div><nav class="sidebar-nav">
 <button type="button" class="active" data-sidebar="home"><span class="sidebar-icon">⌂</span><span class="sidebar-label">Home</span></button>
 <button type="button" data-sidebar="pharmacology"><span class="sidebar-icon">💊</span><span class="sidebar-label">Pharmacology</span></button>
 <button type="button" data-sidebar="pathology"><span class="sidebar-icon">🔬</span><span class="sidebar-label">Pathology</span></button>
@@ -460,7 +485,7 @@ html[data-theme="dark"] #questionBankStudent .subtopic-picker{background:#15243a
 <button type="button" data-sidebar="performance"><span class="sidebar-icon">📊</span><span class="sidebar-label">My Performance</span></button>
 <button type="button" data-sidebar="attempts"><span class="sidebar-icon">📁</span><span class="sidebar-label">Recent Attempts</span></button>
 <button type="button" id="sidebarAdminBtn" class="hidden" data-sidebar="admin"><span class="sidebar-icon">⚙️</span><span class="sidebar-label">Admin</span></button>
-</nav><div class="sidebar-note">Your revision workspace<br>Study · Practise · Improve</div></aside>
+</nav><div class="sidebar-divider"></div><div class="sidebar-updates"><div class="sidebar-updates-title">RECENTLY UPDATED</div><div class="sidebar-update-item"><i></i><span><b>Question Bank</b><small>Subunit classification &amp; filters</small></span></div><div class="sidebar-update-item"><i></i><span><b>Performance</b><small>Weak-topic practice shortcut</small></span></div><div class="sidebar-update-item"><i></i><span><b>Navigation</b><small>Collapsible workspace menu</small></span></div></div><div class="sidebar-note">Your revision workspace<br>Study · Practise · Improve</div></aside>
 <div class="app-content">
 <section id="authPanel" class="card hidden"><h2 id="authTitle">Sign in</h2><p class="muted">Use your MedQuiz account. Students need an account to submit attempts.</p><label id="fullNameLabel" class="hidden">Full name <span class="muted">(enter this once when creating your account)</span></label><input id="fullName" class="field hidden" type="text" autocomplete="name" placeholder="Enter your full name"><label>Email</label><input id="email" class="field" type="email" autocomplete="email"><label>Password</label><input id="password" class="field" type="password" autocomplete="current-password"><div class="row" style="justify-content:flex-start"><button class="primary" id="authSubmit">Sign in</button><button class="soft" id="toggleAuth">Create account</button><button class="soft" id="forgotPassword">Forgot password?</button><button class="soft hidden" id="backToLogin">Back to sign in</button><button class="soft" id="cancelAuth">Cancel</button></div><p id="authMsg" class="error"></p></section>
 <section id="home">
@@ -523,7 +548,6 @@ html[data-theme="dark"] #questionBankStudent .subtopic-picker{background:#15243a
    <div id="studentBankSubtopicList" class="subtopic-checklist"><p class="muted small">Loading subtopics…</p></div>
    <div class="row subtopic-count-row"><span id="studentBankSelectionSummary" class="pill">0 subtopics selected</span><span id="studentBankAvailableCount" class="pill">0 questions available</span></div>
   </div>
-  <div class="bank-preview" id="studentBankPreview" aria-live="polite"><div class="bank-step-heading"><span class="pill">STEP 5</span><h3>Practice summary</h3></div><p class="muted small">Choose a subject, subunit, topic and subtopics to preview your session.</p></div>
   <div class="row" style="justify-content:flex-start;margin-top:16px"><button class="primary" id="generateBankPractice" type="button" onclick="generateBankPractice()">Generate Practice →</button><button class="soft" type="button" onclick="resetStudentBankFilters()">Reset filters</button></div>
   <p id="studentBankMessage" class="muted small" aria-live="polite">Select your subject to begin.</p>
  </div>
@@ -966,6 +990,9 @@ function bankNormaliseTaxonomy(v){return String(v||'').toLowerCase().replace(/[^
 function studentBankQuestionSubunit(q){
  const subject=q.subject,topic=bankNormaliseTaxonomy(q.topic),subtopic=bankNormaliseTaxonomy(q.subtopic),combined=`${topic} ${subtopic}`;
  if(subject==='Pathology'){
+  // Explicit high-priority curriculum corrections: cardiovascular topics are Anatomical Pathology; MPNs are Haematology.
+  if(/myeloproliferative neoplasm|myeloproliferative disorder|polycythaemia vera|polycythemia vera|essential thrombocythaemia|essential thrombocythemia|primary myelofibrosis/.test(topic+' '+subtopic))return 'Haematology';
+  if(/heart and blood vessels|heart \& blood vessels|cardiovascular|heart disease|heart diseases|blood vessel disease|diseases of blood vessels|vascular pathology|rheumatic heart|ischaemic heart|ischemic heart|hypertensive heart|congenital heart disease|cardiomyopath/.test(topic))return 'Anatomical Pathology';
   // Classify by the major topic first. Subtopic terms are used only as a fallback,
   // preventing a word such as "blood" in a subtopic from overriding its parent topic.
   const topicRules=[
@@ -1018,12 +1045,7 @@ function updateStudentBankSelectionSummary(){
  const groups=studentBankSelectedGroups(),count=studentBankMatchingRows().length;
  $('studentBankSelectionSummary').textContent=studentBankSelected.size?`${groups.length} subtopic${groups.length===1?'':'s'} selected`:'All available subtopics included';
  $('studentBankAvailableCount').textContent=`${count} active question${count===1?'':'s'} available`;
- const preview=$('studentBankPreview');if(!preview)return;
- const subject=$('studentBankSubject').value,subunit=$('studentBankSubunit').value,topic=$('studentBankTopic').value,format=$('studentBankFormat').value;
- const requested=Number($('studentBankCount').value),duration=$('studentBankTime').value==='custom'?($('studentBankCustomTime').value?`${$('studentBankCustomTime').value} minutes`:'Custom time not set'):Number($('studentBankTime').value)?`${$('studentBankTime').value} minutes`:'No time limit';
- const actual=count?Math.min(requested>0?requested:100,count):0;
- const item=(label,value)=>`<div class="bank-preview-item"><small>${label}</small><b>${esc(String(value||'—'))}</b></div>`;
- preview.innerHTML=`<div class="bank-step-heading"><span class="pill">STEP 5</span><h3>Practice summary</h3></div><div class="bank-preview-grid">${item('Subject',subject)}${item('Subunit',subunit==='all'?'All subunits':subunit)}${item('Major topic',topic)}${item('Format',format)}${item('Selected subtopics',studentBankSelected.size?groups.map(g=>g.subtopic).join(', '):'All available subtopics')}${item('Subtopics selected',groups.length)}${item('Questions available',count)}${item('Questions in session',actual)}${item('Time limit',duration)}</div>${count&&actual?`<p class="success small" style="margin:12px 0 0">Ready to generate · ${actual} question${actual===1?'':'s'} will be randomly selected from ${count} matching active question${count===1?'':'s'}.</p>`:`<p class="muted small" style="margin:12px 0 0">Choose a major topic to see the matching question pool. Subtopics are optional.</p>`}`;
+ // The old Practice summary panel has been removed; selection feedback remains beside the subtopic picker.
 }
 function renderStudentBankSubtopics(){
  const box=$('studentBankSubtopicList');if(!box)return;
@@ -1089,12 +1111,30 @@ function selectStudentBankSubject(subject){
 async function launchBankTopicPractice(subject,topic){
  await openStudentQuestionBank();
  selectStudentBankSubject(subject);
- const matching=studentBankMeta.filter(q=>q.subject===subject&&q.topic===topic&&q.question_format===$('studentBankFormat').value);
+ // Performance insights are based on graded MCQ attempts; use the matching MCQ pool.
+ $('studentBankFormat').value='MCQ';
+ updateStudentBankSubunitOptions();
+ const matching=studentBankMeta.filter(q=>q.subject===subject&&q.topic===topic&&q.question_format==='MCQ');
+ if(!matching.length){
+  $('studentBankMessage').className='notice';
+  $('studentBankMessage').textContent=`No active MCQs are currently available for “${topic}”. The topic has been opened so you can choose another format or topic.`;
+  $('studentBankTopic').value='';updateStudentBankFilters();return;
+ }
  const units=[...new Set(matching.map(studentBankQuestionSubunit))];
- if(units.length===1&&units[0]!=='Unclassified')$('studentBankSubunit').value=units[0];
- updateStudentBankFilters();$('studentBankTopic').value=topic;studentBankSelected.clear();renderStudentBankSubtopics();
+ const resolvedUnit=units.length===1?units[0]:'all';
+ $('studentBankSubunit').value=resolvedUnit;
+ updateStudentBankFilters();
+ const topicSelect=$('studentBankTopic');
+ if(![...topicSelect.options].some(o=>o.value===topic)){
+  $('studentBankMessage').className='notice';
+  $('studentBankMessage').textContent=`“${topic}” is no longer available in the active Question Bank. Choose another topic.`;
+  return;
+ }
+ topicSelect.value=topic;studentBankSelected.clear();renderStudentBankSubtopics();
  studentBankGroups().filter(g=>g.count>0).forEach(g=>studentBankSelected.add(g.key));
- renderStudentBankSubtopics();await generateBankPractice();
+ renderStudentBankSubtopics();
+ $('studentBankCount').value='10';$('studentBankTime').value='0';
+ await generateBankPractice();
 }
 function resetStudentBankFilters(){
  selectStudentBankSubject('Pharmacology');$('studentBankCount').value='10';$('studentBankTime').value='0';$('studentBankCustomTime').value='';toggleStudentBankCustomTime();
@@ -1183,8 +1223,9 @@ async function renderBankPerformance(){
   const recent=rows.slice(0,15).map(r=>`<div class="quizrow"><div class="row"><div><b>${esc(r.topic||'Uncategorised')}</b><div class="muted small">${esc(r.subject)} · ${esc(r.question_format)} · ${(r.subtopics||[]).map(esc).join(', ')||'No subtopic'}<br>${esc(new Date(r.created_at).toLocaleString())} · ${Math.floor(Number(r.duration_seconds||0)/60)}m ${Number(r.duration_seconds||0)%60}s${r.auto_submitted?' · Auto-submitted':''}</div></div><div style="text-align:right"><b>${r.percentage===null?'Not graded':`${Number(r.correct_count||0)}/${Number(r.graded_count||0)} · ${Number(r.percentage).toFixed(0)}%`}</b><div class="muted small">${Number(r.question_count||0)} questions</div></div></div></div>`).join('');
   const strongest=topicRows.filter(t=>t.accuracy!==null).slice().sort((a,b)=>b.accuracy-a.accuracy)[0];
   const weakest=topicRows.filter(t=>t.accuracy!==null).slice().sort((a,b)=>a.accuracy-b.accuracy)[0];
-  const insights=`${strongest?`<div class="bank-insight positive"><b>Strongest recorded topic</b><p style="margin:5px 0 0">${esc(strongest.topic)} · ${strongest.accuracy}% accuracy</p></div>`:''}${weakest?`<div class="bank-insight warning"><b>Priority revision area</b><p style="margin:5px 0 10px">${esc(weakest.topic)} · ${weakest.accuracy}% accuracy. Revisit this topic and practise it again.</p><button class="primary small" type="button" onclick="launchBankTopicPractice('${esc(weakest.subject)}','${esc(weakest.topic)}')">Practise this weak topic →</button></div>`:''}${saq.length?`<div class="bank-insight"><b>SAQ sessions</b><p class="muted small" style="margin:5px 0 0">${saq.length} SAQ sessions recorded. These are not included in MCQ accuracy because the current Question Bank tracker stores SAQ sessions as ungraded.</p></div>`:''}`;
+  const insights=`${strongest?`<div class="bank-insight positive"><b>Strongest recorded topic</b><p style="margin:5px 0 0">${esc(strongest.topic)} · ${strongest.accuracy}% accuracy</p></div>`:''}${weakest?`<div class="bank-insight warning"><b>Priority revision area</b><p style="margin:5px 0 10px">${esc(weakest.topic)} · ${weakest.accuracy}% accuracy. Revisit this topic and practise it again.</p><button class="primary small" type="button" data-weak-subject="${esc(weakest.subject)}" data-weak-topic="${esc(weakest.topic)}">Practise this weak topic →</button></div>`:''}${saq.length?`<div class="bank-insight"><b>SAQ sessions</b><p class="muted small" style="margin:5px 0 0">${saq.length} SAQ sessions recorded. These are not included in MCQ accuracy because the current Question Bank tracker stores SAQ sessions as ungraded.</p></div>`:''}`;
   host.innerHTML=`<div class="bank-performance-grid">${metric(rows.length,'Practice sessions')}${metric(totalQuestions,'Questions attempted')}${metric(gradedQuestions,'MCQs graded')}${metric(accuracy===null?'—':accuracy+'%','Overall MCQ accuracy')}</div><div class="bank-performance-grid">${metric(correct,'Correct MCQ answers')}${metric(averageSession===null?'—':averageSession.toFixed(1)+'%','Average MCQ session score')}${metric(subjectGroups.length,'Subjects practised')}${metric(saq.length,'SAQ sessions')}</div><h3>Revision insights</h3>${insights||'<p class="muted">Complete more graded practice to identify strengths and revision priorities.</p>'}<h3>Performance by subject</h3>${subjectHtml}<h3>Performance by subunit</h3>${subunitHtml||'<p class="muted">Subunit-level results will appear as matching topics are practised.</p>'}<h3>Performance by major topic</h3>${topicHtml}<h3>Progress over time</h3>${trend||'<p class="muted">Complete graded MCQ sessions to build your progress trend.</p>'}<h3>Recent Question Bank sessions</h3>${recent}<p class="muted small" style="margin-top:18px">Subunit grouping is inferred from saved topic/subtopic labels; unmatched items remain Unclassified. Data limitation: the current Question Bank attempt record stores aggregate scores, not per-question answer details. It therefore cannot identify repeated incorrect questions or calculate a reliable score for each subtopic within a mixed-subtopic session. No such results are estimated or invented.</p>`;
+  host.querySelectorAll('[data-weak-topic]').forEach(button=>button.addEventListener('click',()=>launchBankTopicPractice(button.dataset.weakSubject,button.dataset.weakTopic)));
  }catch(e){host.innerHTML=`<p class="error">Could not load Question Bank history: ${esc(e.message)}</p><p class="muted small">Check that the Question Bank tracking SQL migration has been run in Supabase.</p>`;}
 }
 async function submitBankPractice(auto){
@@ -1685,6 +1726,8 @@ $('flashAdminSearch').addEventListener('input',renderFlashAdminList);
 
 // Dashboard destination cards navigate to dedicated full-page sections.
 const mobileMenuToggle=$('mobileMenuToggle'),mainSidebar=$('mainSidebar');
+const sidebarCollapseToggle=$('sidebarCollapseToggle'),appShell=document.querySelector('.app-shell');
+if(sidebarCollapseToggle&&appShell){let collapsed=false;try{collapsed=localStorage.getItem('medquiz_sidebar_collapsed')==='1'}catch(e){};appShell.classList.toggle('sidebar-collapsed',collapsed);sidebarCollapseToggle.addEventListener('click',()=>{collapsed=appShell.classList.toggle('sidebar-collapsed');try{localStorage.setItem('medquiz_sidebar_collapsed',collapsed?'1':'0')}catch(e){};sidebarCollapseToggle.setAttribute('aria-label',collapsed?'Expand sidebar':'Collapse sidebar');sidebarCollapseToggle.title=collapsed?'Expand sidebar':'Collapse sidebar';});}
 if(mobileMenuToggle&&mainSidebar){mobileMenuToggle.addEventListener('click',()=>{const open=mainSidebar.classList.toggle('mobile-open');mobileMenuToggle.setAttribute('aria-expanded',String(open));mobileMenuToggle.querySelector('span:last-child').textContent=open?'Close menu':'Menu';mobileMenuToggle.querySelector('span:first-child').textContent=open?'✕':'☰';});}
 
 // Sidebar navigation: use the existing page functions so database/auth behaviour stays unchanged.
@@ -1707,3 +1750,5 @@ document.querySelectorAll('[data-sidebar]').forEach(btn=>btn.addEventListener('c
 // Accessible theme toggle; preference is stored locally on this device.
 (()=>{const root=document.documentElement,button=document.getElementById('themeToggle');let saved='light';try{saved=localStorage.getItem('medquiz_theme')||'light'}catch(e){};function apply(theme){const dark=theme==='dark';root.dataset.theme=dark?'dark':'light';if(button){button.textContent=dark?'☀️':'🌙';button.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');button.title=dark?'Switch to light theme':'Switch to dark theme';}}apply(saved);if(button)button.addEventListener('click',()=>{const next=root.dataset.theme==='dark'?'light':'dark';apply(next);try{localStorage.setItem('medquiz_theme',next)}catch(e){}});})();
 </script></body></html>
+
+  
